@@ -72,8 +72,8 @@ class MapService {
     if (rawPath.startsWith('http://') || rawPath.startsWith('https://')) {
       try {
         final uri = Uri.parse(rawPath);
-        final host = (uri.host == 'localhost' || uri.host == '127.0.0.1') ? (useEmulator ? '10.0.2.2' : computerIP) : uri.host;
-        candidates.add(uri.replace(host: host, port: 8000).toString());
+        // Use Railway URL for production
+        candidates.add('https://laravelrepo-production.up.railway.app$rawPath');
       } catch (_) {
         // fallthrough to relative handling
       }
@@ -82,7 +82,7 @@ class MapService {
     // Relative path handling
     String clean = rawPath.startsWith('/') ? rawPath.substring(1) : rawPath;
 
-    final hostUrl = useEmulator ? 'http://10.0.2.2:8000' : 'http://$computerIP:8000';
+    final hostUrl = 'https://laravelrepo-production.up.railway.app';
     
     if (clean.startsWith('storage/')) {
       candidates.add('$hostUrl/$clean');
@@ -202,7 +202,7 @@ class MapService {
 
     // If path already begins with 'storage/', prefix with host only to avoid double 'storage'
     if (cleanPath.startsWith('storage/')) {
-      final hostUrl = useEmulator ? 'http://10.0.2.2:8000' : 'http://$computerIP:8000';
+      final hostUrl = 'https://laravelrepo-production.up.railway.app';
       final fullUrl = '$hostUrl/$cleanPath';
       print('Generated image URL (storage-prefixed): $fullUrl from path: $imagePath');
       return fullUrl;

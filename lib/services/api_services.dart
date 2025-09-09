@@ -2,11 +2,12 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  // Define the base URL for the API (emulator uses 10.0.2.2 to access localhost)
-  final String baseUrl = 'http://10.0.2.2:8000/api';
+  // Production Railway API URL
+  final String baseUrl = 'https://laravelrepo-production.up.railway.app/api';
   
-  // For real devices testing, use your computer's network IP instead
-  // final String baseUrl = 'http://192.168.1.X:8000/api';
+  // For local development, uncomment one of these:
+  // final String baseUrl = 'http://10.0.2.2:8000/api'; // Emulator
+  // final String baseUrl = 'http://192.168.1.X:8000/api'; // Real device
 
   // Fetch active map
   Future<Map<String, dynamic>> fetchActiveMap() async {
@@ -17,7 +18,7 @@ class ApiService {
       
       // Add the full image URL
       if (map['image_path'] != null) {
-        map['image_url'] = 'http://10.0.2.2:8000/storage/${map['image_path']}';
+        map['image_url'] = 'https://laravelrepo-production.up.railway.app/storage/${map['image_path']}';
       }
       
       return map;
@@ -41,7 +42,7 @@ class ApiService {
       // Add image URLs to each building
       for (var building in filteredBuildings) {
         if (building['image_path'] != null) {
-          building['image_url'] = 'http://10.0.2.2:8000/storage/${building['image_path']}';
+          building['image_url'] = 'https://laravelrepo-production.up.railway.app/storage/${building['image_path']}';
         }
       }
       
@@ -60,7 +61,7 @@ class ApiService {
       
       // Add the full image URL
       if (building['image_path'] != null) {
-        building['image_url'] = 'http://10.0.2.2:8000/storage/${building['image_path']}';
+        building['image_url'] = 'https://laravelrepo-production.up.railway.app/storage/${building['image_path']}';
       }
       
       return building;
@@ -96,7 +97,7 @@ class ApiService {
     if (imagePath == null || imagePath.isEmpty) {
       return null;
     }
-    return 'http://10.0.2.2:8000/storage/$imagePath';
+    return 'https://laravelrepo-production.up.railway.app/storage/$imagePath';
   }
 }
 
